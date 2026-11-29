@@ -31,7 +31,7 @@ router.use('/coupons', couponRoutes);
 router.use('/orders', orderRoutes);
 router.use('/payments', paymentRoutes);
 router.use('/reviews', reviewRoutes);
-router.get('/health', (req, res) => res.json({ status: 'ok health workingg' }));
+router.get('/health', (req, res) => res.json({ status: 'ok health workinggg' }));
 
 // future: /bookings, /blogs, /announcements  (one folder each in src/features)
 
