@@ -1,0 +1,47 @@
+{
+  "name": "tarot-crystal-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Secure, multi-core Express + MongoDB API (sessions, RBAC, sub-admins, S3/Cloudinary uploads)",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "imports": {
+    "#config/*": "./src/config/*.js",
+    "#common/*": "./src/common/*.js",
+    "#features/*": "./src/features/*.js",
+    "#src/*": "./src/*.js"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "start:local": "node --env-file=.env src/server.js",
+    "dev": "node --watch --env-file=.env src/server.js",
+    "seed": "node --env-file=.env src/scripts/seed.js",
+    "audit:prod": "npm audit --omit=dev"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1175.0",
+    "argon2": "^0.45.2",
+    "cloudinary": "^2.11.0",
+    "compression": "^1.8.2",
+    "connect-mongo": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "express": "^4.22.3",
+    "express-rate-limit": "^7.5.1",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0",
+    "hpp": "^0.2.3",
+    "mongoose": "^9.12.3",
+    "multer": "^2.5.0",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "sharp": "^0.35.5",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0"
+  }
+}
