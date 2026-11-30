@@ -26,7 +26,7 @@ export function createApp() {
   app.use(pinoHttp({ logger, genReqId: (req) => req.id, autoLogging: { ignore: (req) => req.url === '/health' } }));
 
   // Health probes: before rate limit / session so they stay cheap
-  app.get('/health', (req, res) => res.json({ status: 'ok working fineeeeeee' }));
+  app.get('/health', (req, res) => res.json({ status: 'ok working fineeeeeeeeeeeee' }));
   app.get('/ready', (req, res) =>
     mongoose.connection.readyState === 1 ? res.json({ status: 'ready' }) : res.status(503).json({ status: 'unavailable' }),
   );
