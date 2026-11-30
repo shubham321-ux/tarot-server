@@ -41,7 +41,7 @@ router.use('/session-types', sessionTypeRoutes);
 router.use('/bookings', bookingRoutes);
 router.use('/booking-settings', availabilityRoutes);
 router.use('/notifications', notificationRoutes);
-router.get('/healthy', (req, res) => res.json({ status: 'ok health workinggsssssgss' }));
+router.get('/healthy', (req, res) => res.json({ status: 'ok health workinggsssssgssss' }));
 
 // future: /bookings, /blogs, /announcements  (one folder each in src/features)
 
