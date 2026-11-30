@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { isValidTimeZone } from '#common/utils/tz';
 
 const schema = z
   .object({
@@ -39,6 +40,21 @@ const schema = z
     RAZORPAY_KEY_SECRET: z.string().optional(),
     RAZORPAY_WEBHOOK_SECRET: z.string().optional(),
 
+    // ---- bookings & email (Resend) ----
+    BUSINESS_TIMEZONE: z.string().default('Asia/Kolkata').refine(isValidTimeZone, 'Unknown time zone, e.g. Asia/Kolkata'),
+    SLOT_STEP_MINUTES: z.coerce.number().int().refine((n) => [5, 10, 15, 20, 30, 60].includes(n), 'Use 5, 10, 15, 20, 30 or 60').default(30),
+    BOOKING_PAYMENT_WINDOW_MINUTES: z.coerce.number().int().min(5).max(120).default(15), // unpaid slot hold
+    BOOKING_CANCEL_HOURS: z.coerce.number().int().min(0).max(720).default(24), // full refund if cancelled at least this early
+    BOOKING_CHANGE_HOURS: z.coerce.number().int().min(0).max(720).default(24), // customers can reschedule at least this early
+    BOOKING_MAX_RESCHEDULES: z.coerce.number().int().min(0).max(20).default(2),
+    RESEND_API_KEY: z.string().optional(),
+    MAIL_FROM: z.string().optional(), // e.g. Tarot & Crystal <bookings@yourdomain.com>
+    MAIL_REPLY_TO: z.string().email().optional(),
+    ADMIN_NOTIFY_EMAILS: z.string().optional(), // comma separated; defaults to SEED_SUPER_ADMIN_EMAIL
+    APP_NAME: z.string().default('Tarot & Crystal'),
+    CLIENT_URL: z.string().url().default('http://localhost:3000'),
+    ADMIN_PANEL_URL: z.string().url().default('http://localhost:5173'),
+
     SEED_SUPER_ADMIN_NAME: z.string().optional(),
     SEED_SUPER_ADMIN_EMAIL: z.string().email().optional(),
     SEED_SUPER_ADMIN_PASSWORD: z.string().optional(),
@@ -74,6 +90,7 @@ const env = Object.freeze({
   isProd: e.NODE_ENV === 'production',
   sessionSecrets: e.SESSION_SECRETS.split(',').map((s) => s.trim()).filter(Boolean),
   clientOrigins: e.CLIENT_ORIGINS.split(',').map((s) => s.trim().replace(/\/$/, '')),
+  adminEmails: (e.ADMIN_NOTIFY_EMAILS || e.SEED_SUPER_ADMIN_EMAIL || '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean),
 });
 
 export default env;

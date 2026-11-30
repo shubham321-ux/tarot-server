@@ -3,6 +3,8 @@ import logger from '#config/logger';
 import { connectDB, disconnectDB } from '#config/db';
 import { createApp } from '#src/app';
 import { expirePendingOrders } from '#features/order/order.service';
+import { expireUnpaidBookings, queueDueReminders } from '#features/booking/booking.service';
+import { processOutbox } from '#features/notification/notification.service';
 
 export async function startWorker() {
   await connectDB();
@@ -25,6 +27,24 @@ export async function startWorker() {
     }
   };
   setInterval(sweep, 60_000 + Math.floor(Math.random() * 15_000)).unref();
+
+  // Bookings: release unpaid holds, queue 24h/1h reminders, send queued emails (Resend). Safe in every worker (atomic claims).
+  let bookingBusy = false;
+  const bookingSweep = async () => {
+    if (bookingBusy) return;
+    bookingBusy = true;
+    try {
+      const expired = await expireUnpaidBookings();
+      const reminders = await queueDueReminders();
+      const emails = await processOutbox();
+      if (expired || reminders || emails) logger.info({ expired, reminders, emails }, 'booking sweep');
+    } catch (err) {
+      logger.error({ err }, 'booking sweep failed');
+    } finally {
+      bookingBusy = false;
+    }
+  };
+  setInterval(bookingSweep, 30_000 + Math.floor(Math.random() * 10_000)).unref();
 
   let closing = false;
   const shutdown = (reason) => {

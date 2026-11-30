@@ -2,6 +2,7 @@ import logger from '#config/logger';
 import ApiError from '#common/utils/ApiError';
 import Order from '#features/order/order.model';
 import * as orderService from '#features/order/order.service';
+import * as bookingService from '#features/booking/booking.service';
 import * as razorpay from '#features/payment/razorpay.provider';
 import { toCustomerOrder } from '#features/order/order.helpers';
 
@@ -31,14 +32,22 @@ export async function handleWebhook(event) {
     case 'payment.captured':
     case 'order.paid': {
       if (!payment?.order_id) return;
-      await orderService.markOrderPaid({ providerOrderId: payment.order_id, paymentId: payment.id, amount: payment.amount });
+      // a session booking? (null when this Razorpay order is not a booking -> then it is a shop order)
+      const booking = await bookingService.markBookingPaid({ providerOrderId: payment.order_id, paymentId: payment.id, amount: payment.amount });
+      if (!booking) await orderService.markOrderPaid({ providerOrderId: payment.order_id, paymentId: payment.id, amount: payment.amount });
       return;
     }
     case 'payment.failed':
-      if (payment?.order_id) await orderService.recordPaymentFailure(payment.order_id, payment.error_description);
+      if (payment?.order_id) {
+        await orderService.recordPaymentFailure(payment.order_id, payment.error_description);
+        await bookingService.recordPaymentFailure(payment.order_id, payment.error_description);
+      }
       return;
     case 'refund.processed':
-      if (refund?.payment_id) await orderService.recordRefundProcessed({ paymentId: refund.payment_id, refundId: refund.id, amount: refund.amount });
+      if (refund?.payment_id) {
+        await orderService.recordRefundProcessed({ paymentId: refund.payment_id, refundId: refund.id, amount: refund.amount });
+        await bookingService.recordRefundProcessed({ paymentId: refund.payment_id, refundId: refund.id, amount: refund.amount });
+      }
       return;
     default:
       logger.debug({ type }, 'ignored razorpay event');

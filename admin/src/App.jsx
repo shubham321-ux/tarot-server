@@ -17,6 +17,10 @@ import SubAdmins from '#pages/SubAdmins';
 import Roles from '#pages/Roles';
 import Media from '#pages/Media';
 import Security, { ForcePasswordChange } from '#pages/Security';
+import Bookings from '#pages/Bookings';
+import SessionTypes from '#pages/SessionTypes';
+import Availability from '#pages/Availability';
+import EmailLog from '#pages/EmailLog';
 
 const Screen = ({ children }) => <div className="center-screen"><div className="stack" style={{ alignItems: 'center', textAlign: 'center' }}>{children}</div></div>;
 
@@ -59,6 +63,10 @@ export default function App() {
         <Route path="customers" element={<Can perm="user:read"><Customers /></Can>} />
         <Route path="sub-admins" element={<Can perm="subadmin:read"><SubAdmins /></Can>} />
         <Route path="roles" element={<Can perm="role:read"><Roles /></Can>} />
+        <Route path="bookings" element={<Can perm="booking:read"><Bookings /></Can>} />
+        <Route path="session-types" element={<Can perm="sessiontype:read"><SessionTypes /></Can>} />
+        <Route path="availability" element={<Can perm="availability:read"><Availability /></Can>} />
+        <Route path="email-log" element={<Can perm="booking:read"><EmailLog /></Can>} />
         <Route path="security" element={<Security />} />
         <Route path="*" element={<div className="empty"><h3>Page not found</h3></div>} />
       </Route>

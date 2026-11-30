@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, ShoppingCart, Package, FolderTree, Ticket, Star, Users, UserCog, ShieldCheck, Image as ImageIcon,
-  KeyRound, Sun, Moon, Monitor, Menu, LogOut,
+  KeyRound, Sun, Moon, Monitor, Menu, LogOut, CalendarCheck, Sparkles, Clock, Mail,
 } from 'lucide-react';
 import { useAuth } from '#context/AuthContext';
 import { useTheme } from '#context/ThemeContext';
@@ -19,6 +19,15 @@ export const NAV = [
       { to: '/coupons', label: 'Coupons', icon: Ticket, perm: 'coupon:read' },
       { to: '/reviews', label: 'Reviews', icon: Star, perm: 'review:read' },
       { to: '/media', label: 'Media library', icon: ImageIcon, perm: 'upload:read' },
+    ],
+  },
+  {
+    title: 'Sessions',
+    items: [
+      { to: '/bookings', label: 'Bookings', icon: CalendarCheck, perm: 'booking:read' },
+      { to: '/session-types', label: 'Session types', icon: Sparkles, perm: 'sessiontype:read' },
+      { to: '/availability', label: 'Availability', icon: Clock, perm: 'availability:read' },
+      { to: '/email-log', label: 'Email log', icon: Mail, perm: 'booking:read' },
     ],
   },
   {

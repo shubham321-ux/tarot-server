@@ -13,6 +13,10 @@ import couponRoutes from '#features/coupon/coupon.routes';
 import orderRoutes from '#features/order/order.routes';
 import paymentRoutes from '#features/payment/payment.routes';
 import reviewRoutes from '#features/review/review.routes';
+import sessionTypeRoutes from '#features/sessiontype/sessiontype.routes';
+import bookingRoutes from '#features/booking/booking.routes';
+import availabilityRoutes from '#features/availability/availability.routes';
+import notificationRoutes from '#features/notification/notification.routes';
 
 const router = Router();
 router.use('/auth', authRoutes);
@@ -31,6 +35,12 @@ router.use('/coupons', couponRoutes);
 router.use('/orders', orderRoutes);
 router.use('/payments', paymentRoutes);
 router.use('/reviews', reviewRoutes);
+
+// ---- session booking ----
+router.use('/session-types', sessionTypeRoutes);
+router.use('/bookings', bookingRoutes);
+router.use('/booking-settings', availabilityRoutes);
+router.use('/notifications', notificationRoutes);
 router.get('/healthy', (req, res) => res.json({ status: 'ok health workinggsssssgss' }));
 
 // future: /bookings, /blogs, /announcements  (one folder each in src/features)

@@ -10,7 +10,9 @@ const RESOURCES = {
   order: ['read', 'update', 'refund'],
   coupon: ['create', 'read', 'update', 'delete'],
   review: ['read', 'update', 'delete'],
-  booking: ['read', 'update', 'delete'],
+  booking: ['read', 'update', 'delete', 'refund'],
+  sessiontype: ['create', 'read', 'update', 'delete'],
+  availability: ['read', 'update'],
   blog: ['create', 'read', 'update', 'delete', 'publish'],
   announcement: ['create', 'read', 'update', 'delete'],
 };

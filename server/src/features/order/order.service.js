@@ -237,6 +237,10 @@ export async function markOrderPaid({ providerOrderId, paymentId, amount }) {
     return placed;
   }
 
+  // The webhook and the browser callback can arrive at the same moment: if the other one already processed it, we are done (won the race).
+  const current = await Order.findById(order._id);
+  if ([P.PAID, P.REFUND_PENDING, P.REFUNDED].includes(current.payment.status)) return current;
+
   // Money arrived for an order we already closed (expired/cancelled, stock released) -> give it back.
   logger.warn({ orderId: order.id, status: order.status }, 'late payment on closed order, refunding');
   await Order.updateOne({ _id: order._id }, { $set: paid });
