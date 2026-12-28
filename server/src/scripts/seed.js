@@ -52,7 +52,7 @@ if (email && password) {
     logger.info({ email }, 'super admin created (must change password at first login)');
   }
 } else {
-  logger.warn('SEED_SUPER_ADMIN_EMAIL / SEED_SUPER_ADMIN_PASSWORD not set, no super admin created');
+  logger.warn('SEED_SUPER_ADMIN_EMAIL / SEED_SUPER_ADMIN_PASSWORD not set, no super admin created dddd');
 }
 
 // ---------- schema setup prompt ----------
