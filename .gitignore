@@ -4,3 +4,9 @@
 **/.env.*
 **/.next/
 /package-lock.json
+build.log
+
+# Dependencies and build logs
+**/node_modules/
+build.log
+**/build.log
