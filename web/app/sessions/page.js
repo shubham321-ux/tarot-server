@@ -8,7 +8,8 @@ import { howItWorks, sessionFaqs } from '@/lib/content';
 import { MODE, money } from '@/lib/format';
 import { site } from '@/lib/site';
 
-export const revalidate = 300;
+//export const revalidate = 300;
+export const dynamic = 'force-dynamic';
 export const metadata = buildMetadata({
   title: 'Book a Tarot Reading Online',
   description: `Book a one-to-one tarot reading with ${site.owner.name}: online video, phone or in ${site.address.city}. See real available times, pay securely and get reminders.`,

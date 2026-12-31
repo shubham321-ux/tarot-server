@@ -9,7 +9,8 @@ import { sessionFaqs } from '@/lib/content';
 import { MODE, money } from '@/lib/format';
 import { site } from '@/lib/site';
 
-export const revalidate = 300;
+//export const revalidate = 300;
+export const dynamic = 'force-dynamic';
 export const generateStaticParams = () => [];
 
 async function find(slug) {

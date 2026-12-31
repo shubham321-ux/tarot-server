@@ -15,7 +15,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <ThemeProvider>
       <QueryClientProvider client={queryClient}>
         <FeedbackProvider>
-          <BrowserRouter>
+          <BrowserRouter basename="/admin">
             <AuthProvider>
               <App />
             </AuthProvider>

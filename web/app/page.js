@@ -7,7 +7,10 @@ import { generalFaqs, howItWorks } from '@/lib/content';
 import { MODE, money } from '@/lib/format';
 import { site } from '@/lib/site';
 
-export const revalidate = 300; // rebuilt in the background at most every 5 minutes: fast for visitors, fresh for Google
+
+//export const revalidate = 300; // rebuilt in the background at most every 5 minutes: fast for visitors, fresh for Google
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = buildMetadata({
   title: `${site.name}: Online Tarot Readings & Healing Crystals`,
